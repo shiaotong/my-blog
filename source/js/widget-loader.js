@@ -34,18 +34,31 @@
     }, Promise.resolve());
   }
 
-  // Calendar: only if container exists
-  if (document.getElementById('calendar-aside-container')) {
-    loadSequence(SCRIPTS.calendar)['catch'](function(e) {
-      console.warn('Calendar widget load failed:', e);
-    });
+  // 首屏不抢带宽：等页面解析完再错开加载，lunar.js 约 110KB、天气还要发外部请求
+  function deferRun(fn, delay) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, delay); }, { once: true });
+    } else {
+      setTimeout(fn, delay);
+    }
   }
 
-  // Weather: only if container exists
-  if (document.getElementById('weather-aside-container')) {
-    loadSequence(SCRIPTS.weather)['catch'](function(e) {
-      console.warn('Weather widget load failed:', e);
-    });
-  }
+  deferRun(function () {
+    // Calendar: only if container exists
+    if (document.getElementById('calendar-aside-container')) {
+      loadSequence(SCRIPTS.calendar)['catch'](function(e) {
+        console.warn('Calendar widget load failed:', e);
+      });
+    }
+  }, 400);
+
+  deferRun(function () {
+    // Weather: only if container exists
+    if (document.getElementById('weather-aside-container')) {
+      loadSequence(SCRIPTS.weather)['catch'](function(e) {
+        console.warn('Weather widget load failed:', e);
+      });
+    }
+  }, 1000);
 
 })();

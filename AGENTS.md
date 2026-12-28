@@ -104,6 +104,16 @@ npm run server     # 本地预览
 
 `_scripts/clean-search.js` 由 post-build 调用；`scripts/r2-upload.js` 是手动传图工具。一次性脚本和已停用的自动出稿流水线已删除。
 
+### 首屏性能约定（勿回退）
+
+国内家庭网络到 CF 边缘 RTT 约 0.7s，请求数直接影响首屏，改主题时守住这几条：
+
+- 字体 `source/assets/fontawesome/css/all.min.css` 用 `font-display:swap`，只 preload `fa-solid-900.woff2`。
+- `CDN.internal_provider` / `third_party_provider` 均为 `local`，不 preconnect 第三方 CDN；`preloader.enable: false`（不开 Pace）。
+- 除 `utils.js`、`main.js` 外，底部脚本与主题可选脚本一律 `defer`；`activate-power-mode` 的内联初始化包在 `DOMContentLoaded` 里。
+- `widget-loader.js` 延后加载 `lunar.js` / 天气脚本（400ms / 1000ms），`weather-store.js` 对外部接口设 3s 超时并用默认城市兜底。
+- 本地复核用 `npm run clean && npm run build` 后在 `public/` 起纯静态服务；`npm run server` 会重渲染并覆盖 post-build 产物，导致误判。
+
 ---
 
 ## 4. 自定义内容在哪里

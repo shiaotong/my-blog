@@ -13,8 +13,9 @@
             weather: 'https://api.open-meteo.com/v1/forecast'
         },
         CACHE_KEY: 'weather_data_v2',
-        CACHE_EXPIRE: 10 * 60 * 1000,
+        CACHE_EXPIRE: 30 * 60 * 1000,
         UPDATE_INTERVAL: 30 * 60 * 1000,
+        REQUEST_TIMEOUT: 3000,
         data: null,
         location: null,
         _initPromise: null,
@@ -61,6 +62,19 @@
             };
         },
 
+        // 弱网下外部接口必须有超时，否则请求一直挂着拖住组件和 Pace
+        async fetchJson(url, timeout = this.REQUEST_TIMEOUT) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeout);
+            try {
+                const res = await fetch(url, { signal: ctrl.signal });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return await res.json();
+            } finally {
+                clearTimeout(timer);
+            }
+        },
+
         // 获取位置（IP定位）：统一走自建 Worker location.233002.xyz
         async fetchLocation() {
             const defaultLocation = this.getDefaultLocation();
@@ -71,22 +85,17 @@
                 return;
             }
 
-            // 失败重试一次，仍失败则用默认城市
-            for (let attempt = 0; attempt < 2; attempt++) {
-                try {
-                    const res = await fetch(this.API.location);
-                    const json = await res.json();
-                    if (json.code === '200' && json.lat && json.lon) {
-                        this.location = {
-                            city: json.city || defaultLocation.city,
-                            lat: json.lat,
-                            lon: json.lon
-                        };
-                        return;
-                    }
-                } catch {
+            try {
+                const json = await this.fetchJson(this.API.location, 1800);
+                if (json.code === '200' && json.lat && json.lon) {
+                    this.location = {
+                        city: json.city || defaultLocation.city,
+                        lat: json.lat,
+                        lon: json.lon
+                    };
+                    return;
                 }
-                if (attempt === 0) await new Promise(r => setTimeout(r, 800));
+            } catch {
             }
 
             this.location = defaultLocation;
@@ -104,8 +113,7 @@
                 forecast_days: 7
             });
 
-            const res = await fetch(`${this.API.weather}?${params}`);
-            return res.json();
+            return this.fetchJson(`${this.API.weather}?${params}`);
         },
 
         // 初始化
@@ -122,8 +130,11 @@
                 } else {
                     await this.fetchLocation();
                     if (this.location) {
-                        this.data = await this.fetchWeather(this.location.lat, this.location.lon);
-                        this.setCache();
+                        try {
+                            this.data = await this.fetchWeather(this.location.lat, this.location.lon);
+                            this.setCache();
+                        } catch {
+                        }
                     }
                 }
             })();

@@ -881,7 +881,7 @@ mask:
 
 # 加载动画
 preloader:
-  enable: true
+  enable: false
   # 来源
   # 1. fullpage-loading
   # 2. pace (进度条)
@@ -1145,12 +1145,6 @@ inject:
   head:
     - <link rel="preconnect" href="https://img.233002.xyz">
     - <link rel="dns-prefetch" href="https://img.233002.xyz">
-    # 预连接 jsDelivr (仍有少量 CDN 资源)
-    - <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    - <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    # 预连接天气 API
-    - <link rel="preconnect" href="https://api.open-meteo.com">
-    - <link rel="dns-prefetch" href="https://api.open-meteo.com">
     # 样式统一入口（顺序即层叠顺序，勿随意调整）：
     #   tokens  → ui → theme-skin → butterfly-adapter → custom
     # 改配色只需动 /css/tokens.css
@@ -1159,10 +1153,8 @@ inject:
     - <link rel="stylesheet" href="/css/theme-skin.css">
     - <link rel="stylesheet" href="/css/butterfly-adapter.css">
     - <link rel="stylesheet" href="/css/custom.css">
-    # Font Awesome 字体预加载 — 自托管字体文件，避免 jsDelivr 慢速
+    # 只预加载首屏高频使用的 solid 字体；regular/brands 按需加载，避免抢占首屏带宽
     - <link rel="preload" href="/assets/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
-    - <link rel="preload" href="/assets/fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-    - <link rel="preload" href="/assets/fontawesome/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
     # ↓ 原根目录 _config.butterfly.yml 覆盖项，已合并至此（单一配置源）
     - <style>#page-header,#page-header::before,#footer,#footer::before{background:transparent!important}</style>
     # 导航栏纯字标：水星引力（去 m），加粗微扩字距，深色沉稳
@@ -1175,16 +1167,16 @@ inject:
 
   bottom:
     # 侧边栏小组件懒加载 (日历+天气，按需加载)
-    - <script src="/js/widget-loader.js"></script>
+    - <script defer src="/js/widget-loader.js"></script>
     # 看板娘开关
-    - <script src="/js/live2d-toggle.js"></script>
+    - <script defer src="/js/live2d-toggle.js"></script>
     # ↓ 原根目录 _config.butterfly.yml 覆盖项，已合并至此（单一配置源）
-    - <script src="/js/site-config.js"></script>
+    - <script defer src="/js/site-config.js"></script>
     # 阅读模板切换器：极简 / 纸感 / 技术，选择存 localStorage
-    - <script src="/js/reading-themes.js"></script>
-    - <script src="/js/site-auth.js"></script>
-    - <script src="/js/music-player.js"></script>
-    - <script src="/js/user-center.js"></script>
+    - <script defer src="/js/reading-themes.js"></script>
+    - <script defer src="/js/site-auth.js"></script>
+    - <script defer src="/js/music-player.js"></script>
+    - <script defer src="/js/user-center.js"></script>
     - <script>document.addEventListener('click',function(e){var s=document.getElementById('sidebar-menus');if(!s||!s.classList.contains('open'))return;var l=e.target.closest('a');if(!l||!l.closest('#sidebar-menus'))return;if(l.closest('.site-page.group'))return;s.classList.remove('open');var m=document.getElementById('menu-mask');if(m)m.style.display='none'})</script>
 
 
@@ -1196,7 +1188,8 @@ CDN:
   # 注意: 开发版本只能对内部脚本使用 'local'
   # 注意: 当将第三方脚本设置为 'local' 时，您需要安装 hexo-butterfly-extjs
   internal_provider: local
-  third_party_provider: jsdelivr
+  # 已启用的第三方资源全部自托管，设 local 可避免 preconnect 到 jsDelivr（国内常超时）
+  third_party_provider: local
 
   # 在 url 中添加版本号，true 或 false
   version: true
