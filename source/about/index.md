@@ -234,7 +234,7 @@ type: about
       </div>
     </div>
     <div class="about-socials">
-      <a href="https://github.com/Shi-xiaotong" class="about-social" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://github.com/shiaotong" class="about-social" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
       <a href="mailto:505350617@qq.com" class="about-social"><i class="fas fa-envelope"></i> Email</a>
       <a href="https://wpa.qq.com/msgrd?v=3&amp;uin=505350617" class="about-social" target="_blank" rel="noopener noreferrer"><i class="fab fa-qq"></i> QQ</a>
       <a href="/links/" class="about-social"><i class="fas fa-link"></i> 友链</a>
@@ -313,7 +313,7 @@ type: about
       这里是水星引力的秘密基地（本质是一个 Hexo 博客），记录我踩过的坑、学到的东西，以及凌晨三点的瞎折腾。想聊天、想帮我 debug，或者想交换友链，都可以找到我：
     </p>
     <div class="about-contact-grid">
-      <a href="https://github.com/Shi-xiaotong" class="about-contact-card" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/shiaotong" class="about-contact-card" target="_blank" rel="noopener noreferrer">
         <span class="about-contact-icon"><i class="fab fa-github"></i></span>
         <span><span class="about-contact-name">GitHub</span><span class="about-contact-sub">看我写的烂代码</span></span>
       </a>

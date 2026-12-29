@@ -69,7 +69,7 @@ code_blocks:
 # 格式：
 #   图标: 链接 || 描述 || 颜色
 social:
-  fab fa-github: https://github.com/Shi-xiaotong || Github || '#24292e'
+  fab fa-github: https://github.com/shiaotong || Github || '#24292e'
   fas fa-envelope: mailto:505350617@qq.com || Email || '#4a7dbe'
   fab fa-qq: https://qm.qq.com/q/Th9Z1ef8QY || QQ || '#12b5e1'
   fab fa-bilibili: https://space.bilibili.com/481000222 || B站 || '#00a1d6'
@@ -348,7 +348,7 @@ aside:
       enable: true
       icon: fab fa-github
       text: 关注我
-      link: https://github.com/Shi-xiaotong
+      link: https://github.com/shiaotong
   card_announcement:
     enable: true
     content: 难道我不是天才吗…

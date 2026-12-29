@@ -18,7 +18,7 @@
 ## 1. 项目概览
 
 - **站点**：Hexo **8.1.2** + Butterfly **5.7.3**，静态产物 `public/`，push 到 GitHub 后 Cloudflare Pages 自动构建。
-- **分支**：`main`；`origin` 的 fetch/push 均为 SSH：`git@github.com:Shi-xiaotong/my-blog.git`。
+- **分支**：`main`；`origin` 的 fetch/push 均为 SSH：`git@github.com:shiaotong/my-blog.git`。
 - **主题**：以仓库内 `themes/butterfly/` 为准。npm 包 `hexo-theme-butterfly` 只用于锁文件/依赖升级提示，不参与实际渲染。
 - **Node**：本机默认 shell 里 `node` 常不在 PATH，不要照抄历史路径，先探测：
   ```bash

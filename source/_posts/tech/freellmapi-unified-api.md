@@ -48,7 +48,7 @@ Gemini Flash、Cerebras、NVIDIA NIM、Groq、智谱 GLM、Cloudflare Workers AI
 **第一步：克隆项目**
 
 ```bash
-git clone https://github.com/Shi-xiaotong/freellmapi.git
+git clone https://github.com/shiaotong/freellmapi.git
 cd freellmapi
 npm install
 ```
