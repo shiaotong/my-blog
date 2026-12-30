@@ -340,6 +340,14 @@ var CATEGORIES = [
       { name: '\u8BED\u96C0', url: 'https://www.yuque.com', icon: 'https://www.yuque.com/favicon.ico' },
       { name: '\u6709\u9053\u7FFB\u8BD1', url: 'https://fanyi.youdao.com', icon: 'https://fanyi.youdao.com/favicon.ico' },
     ]
+  },
+  {
+    id: 'blog',
+    icon: '\uD83D\uDCDD',
+    name: '\u535A\u5BA2',
+    sites: [
+      { name: 'CMLiussss Blog', url: 'https://vercel.blog.cmliussss.com/' }
+    ]
   }
 ];
 
